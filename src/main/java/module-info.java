@@ -10,6 +10,8 @@ module ru.vsu.cs.timp26.lomanov_s_n.crm_turagent.crm_turagent {
     requires eu.hansolo.tilesfx;
     requires java.sql;
     requires org.xerial.sqlitejdbc;
+    requires com.github.librepdf.openpdf;
+    requires java.desktop;
 
 
     opens ru.vsu.cs.timp26.lomanov_s_n.crm_turagent.crm_turagent to javafx.fxml;

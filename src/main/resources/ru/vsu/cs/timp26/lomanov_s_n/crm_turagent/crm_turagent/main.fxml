@@ -157,7 +157,7 @@
                         </font>
                     </Label>
 
-                    <Button fx:id="btnGenerateDoc" defaultButton="true" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="40.0" style="-fx-background-color: #ba133f; -fx-text-fill: white; -fx-font-weight: bold;" text="Сформировать договор">
+                    <Button fx:id="btnGenerateDoc" onAction="#handleGenerateDocument" defaultButton="true" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="40.0" style="-fx-background-color: #ba133f; -fx-text-fill: white; -fx-font-weight: bold;" text="Сформировать договор">
                         <VBox.margin>
                             <Insets top="10.0" />
                         </VBox.margin>

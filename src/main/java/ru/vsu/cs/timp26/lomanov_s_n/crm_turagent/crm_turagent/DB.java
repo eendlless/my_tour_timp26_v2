@@ -84,7 +84,7 @@ public class DB {
             psTour.setString(8, "2026-06-25");
             psTour.setInt(9, 2);
             psTour.setInt(10, 1);
-            psTour.setInt(11, 0);
+            psTour.setInt(11, 1);
             psTour.setInt(12, 1);
             psTour.setString(13, "Coral Travel");
             psTour.setInt(14, 185000);

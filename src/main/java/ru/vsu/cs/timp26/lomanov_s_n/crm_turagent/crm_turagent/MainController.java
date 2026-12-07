@@ -11,6 +11,8 @@ import javafx.stage.Modality;
 import javafx.stage.Stage;
 import java.io.IOException;
 import java.time.LocalDate;
+import javafx.stage.FileChooser;
+import java.io.File;
 
 import javafx.scene.image.Image;
 
@@ -157,5 +159,65 @@ public class MainController {
         tfPrepayment.clear();
         tfRemainingAmount.clear();
         dpFinalPaymentDate.setValue(null);
+    }
+
+    @FXML
+    private void handleGenerateDocument() {
+        if (tfClientFullName.getText().isEmpty() || tfContractNumber.getText().isEmpty()) {
+            Alert alert = new Alert(Alert.AlertType.WARNING, "Выберите заявку и укажите номер договора!");
+            alert.showAndWait();
+            return;
+        }
+
+        FileChooser fileChooser = new FileChooser();
+        fileChooser.setTitle("Сохранить договор");
+        fileChooser.setInitialFileName("Договор_" + tfContractNumber.getText() + ".pdf");
+        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("PDF файлы (*.pdf)", "*.pdf"));
+
+        File file = fileChooser.showSaveDialog(tfContractNumber.getScene().getWindow());
+
+        if (file != null) {
+            try {
+                PDFGenerator.generate(
+                        file,
+                        tfContractNumber.getText(),
+                        dpContractDate.getValue() != null ? dpContractDate.getValue().toString() : "",
+                        tfClientFullName.getText(),
+                        tfClientPhone.getText(),
+                        tfClientEmail.getText(),
+                        tfPassportSeriesNumber.getText(),
+                        tfPassportIssuedBy.getText(),
+                        tfCountry.getText(),
+                        tfResort.getText(),
+                        tfHotelName.getText(),
+                        tfHotelStars.getText(),
+                        tfMealType.getText(),
+                        tfRoomType.getText(),
+                        tfStartDate.getText(),
+                        tfEndDate.getText(),
+                        tfAdults.getText(),
+                        tfChildren.getText(),
+                        chkTransfer.isSelected(),
+                        chkInsurance.isSelected(),
+                        tfTourOperator.getText(),
+                        tfTotalPrice.getText(),
+                        tfPrepayment.getText(),
+                        tfRemainingAmount.getText(),
+                        dpFinalPaymentDate.getValue() != null ? dpFinalPaymentDate.getValue().toString() : ""
+                );
+
+                Alert success = new Alert(Alert.AlertType.INFORMATION, "Договор успешно сохранён:\n" + file.getAbsolutePath());
+                success.showAndWait();
+
+                if (java.awt.Desktop.isDesktopSupported()) {
+                    java.awt.Desktop.getDesktop().open(file);
+                }
+
+            } catch (Exception e) {
+                e.printStackTrace();
+                Alert error = new Alert(Alert.AlertType.ERROR, "Ошибка при создании PDF: " + e.getMessage());
+                error.showAndWait();
+            }
+        }
     }
 }
