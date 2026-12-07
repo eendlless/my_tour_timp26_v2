@@ -139,7 +139,7 @@
                     <Label text="Сумма предоплаты и остаток (руб.):" />
                     <HBox spacing="10.0">
                         <TextField fx:id="tfPrepayment" promptText="Аванс" HBox.hgrow="ALWAYS" />
-                        <TextField fx:id="tfRemainingAmount" editable="false" promptText="Остаток" HBox.hgrow="ALWAYS" />
+                        <TextField fx:id="tfRemainingAmount" editable="true" promptText="Остаток" HBox.hgrow="ALWAYS" />
                     </HBox>
 
                     <Label text="Срок полной оплаты:" />
