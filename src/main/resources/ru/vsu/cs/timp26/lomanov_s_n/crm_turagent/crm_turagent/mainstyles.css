@@ -1,0 +1,42 @@
+
+
+.menu-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 19px;
+    -fx-font-weight: bold;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 12 16 12 16;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+}
+
+.menu-btn .ikonli-font-icon {
+    -fx-icon-color: #ffffff;
+}
+
+.menu-btn:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.18);
+}
+
+.menu-btn:pressed {
+    -fx-background-color: rgba(255, 255, 255, 0.30);
+}
+
+.menu-btn-active {
+    -fx-background-color: #ffffff;
+    -fx-text-fill: #ba133f;
+}
+
+.text-field, .text-area {
+    -fx-font-weight: bold;
+    -fx-font-size: 15px;
+}
+
+.menu-btn-active .ikonli-font-icon {
+    -fx-icon-color: #ba133f;
+}
+
+.menu-btn-active:hover {
+    -fx-background-color: #ffffff;
+}
